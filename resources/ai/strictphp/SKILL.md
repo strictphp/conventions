@@ -17,6 +17,30 @@ Inject collaborators through constructors. Data objects still receive caller-sup
 
 Before using a library or framework API, inspect the version installed in the target project. Check signatures, namespaces, named arguments, and construction requirements against that source.
 
+## PHPDoc and comments
+
+Use the class PHPDoc to describe the class's responsibility and where it fits in the caller's workflow. Keep this description current when the class's role changes. Focus on what a caller needs to know beyond the class name and method signatures.
+
+```php
+/**
+ * Calculate the shipping cost for an order.
+ *
+ * Use before checkout to show the customer the cost for their delivery address.
+ */
+```
+
+Add a short comment before a condition when the code does not show why it is needed. For error codes, name the errors and explain why the application handles them differently. For thresholds, explain what sets the limit. Leave self-explanatory checks without comments.
+
+In this example, the caller can show a validation error for two specific constraint violations. See the [SQLSTATE code meanings](https://www.postgresql.org/docs/18/errcodes-appendix.html).
+
+```php
+// Show a validation error for SQLSTATE 23000 (integrity constraint violation)
+// or 23503 (foreign key violation). Let other database errors reach the error handler.
+if (! in_array($queryException->getCode(), ['23000', '23503'], true)) {
+    throw $queryException;
+}
+```
+
 ## Validation
 
 Use the project's existing Composer scripts and test runner. Apply Rector transformations before ECS formatting, then run PHPStan and relevant tests. Review transformations for behavior changes. Preserve the observable behavior of existing code during convention adoption.
