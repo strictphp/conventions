@@ -15,5 +15,6 @@ parameters:
       - tests
 
   exceptions:
+      implicitThrows: false
       checkedExceptionClasses:
         - StrictPhp\Conventions\Exception\RuntimeException

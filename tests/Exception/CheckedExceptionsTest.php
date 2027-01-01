@@ -2,6 +2,7 @@
 
 namespace StrictPhp\ConventionsTests\Exception;
 
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Process\Process;
 
@@ -10,7 +11,9 @@ use Symfony\Component\Process\Process;
  */
 final class CheckedExceptionsTest extends TestCase
 {
-    public function testMissingAndRedundantDeclarationsAndImplicitThrows(): void
+    #[TestWith([false])]
+    #[TestWith([true])]
+    public function testMissingAndRedundantDeclarationsAndImplicitThrows(bool $strict): void
     {
         $root = dirname(__DIR__, 2);
         $directory = sys_get_temp_dir() . '/strictphp-exceptions-' . bin2hex(random_bytes(8));
@@ -30,6 +33,10 @@ parameters:
             - Example\RecoverableException
             - Guide\RecoverableException
 NEON;
+            if ($strict) {
+                $settings .= "\n        implicitThrows: false";
+            }
+
             file_put_contents($config, sprintf($settings, $root));
             file_put_contents($example, <<<'CODE'
 <?php
@@ -71,9 +78,9 @@ CODE);
             $result = json_decode($analysis->getOutput(), true, flags: JSON_THROW_ON_ERROR);
             self::assertIsArray($result);
             self::assertIsArray($result['totals']);
-            self::assertSame(3, $result['totals']['file_errors'], $analysis->getOutput());
+            self::assertSame($strict ? 3 : 2, $result['totals']['file_errors'], $analysis->getOutput());
             self::assertStringContainsString('missingType.checkedException', $analysis->getOutput());
-            self::assertStringContainsString('catch.neverThrown', $analysis->getOutput());
+            self::assertSame($strict, str_contains($analysis->getOutput(), 'catch.neverThrown'), $analysis->getOutput());
             self::assertStringContainsString('throws.unusedType', $analysis->getOutput());
         } finally {
             if (is_file($guideExample)) {

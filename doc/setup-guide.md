@@ -139,11 +139,29 @@ parameters:
 
 Include the file explicitly. Composer extension discovery does not enable it. Keep the base class in the project so it is available without development dependencies. The configured class and its subclasses are checked. Include any other hierarchies you already track. Check for conflicting exclusions before enabling this option.
 
+The preset inherits your project's implicitThrows setting. PHPStan normally assumes
+that a call without an exception declaration can throw. Keep this default when
+dependencies have incomplete exception contracts. This keeps catch blocks and
+failures translated inside them visible to analysis.
+
+For stricter analysis, add the following setting under the same exceptions key
+once you have verified the contracts on your call paths.
+
+~~~neon
+parameters:
+    exceptions:
+        implicitThrows: false
+~~~
+
+Compare the diagnostics before and after the change. Check each newly reported
+dead catch against the dependency source. A missing declaration can also hide a
+checked exception thrown from the catch block.
+
 PHPStan can accept a misspelled class in `checkedExceptionClasses` without a warning. Run `composer analyse` after adding the scripts below. Temporarily throw a concrete subclass in an analysed method without a catch or a declaration. Check for `missingType.checkedException`. Then catch the exception or declare it and check that the diagnostic disappears.
 
 If you analyse PHPUnit tests, `expectException()` tells PHPUnit what to expect at runtime. PHPStan can still report `missingType.checkedException`. Declare the concrete exception on the test method if it escapes to PHPUnit. Catch it explicitly when you need to inspect the failure.
 
-For callbacks, check when the receiving method invokes the callable. If the callback runs before the method returns and its exception propagates, declare the failure on the outer method. Use `@param-immediately-invoked-callable $callback` on the receiving method or its stub to describe that contract. For a deferred callback, handle the failure where the callback runs. Do not add a failure to the registration method solely because the callback can throw later.
+For callbacks, check when the receiving method invokes the callable. If the callback runs before the method returns and its exception propagates, declare the failure on the outer method. Use `@param-immediately-invoked-callable $callback` on the receiving method or its stub to describe that contract. For a transaction wrapper, also declare database failures that can escape the transaction itself. For a deferred callback, handle the failure where the callback runs. Do not add a failure to the registration method solely because the callback can throw later.
 
 ## 5. Add the Composer scripts
 

@@ -41,7 +41,7 @@ Declare each checked failure that can escape a method in a separate `@throws` ta
 
 The optional StrictPHP configuration checks for missing and redundant declarations. PHPStan can accept `@throws \Exception` when the method only throws `InvoiceDeliveryFailed`. Check the specificity of each type during review.
 
-With `implicitThrows: false`, PHPStan can treat a call without a declared exception as safe. If you see `catch.neverThrown`, check the installed dependency and its contract before deleting the catch. If the failure can occur, keep the handler. Correct the declaration in code you own or add a PHPStan stub for the dependency. For a single verified call, you can put `/** @throws MailTransportFailure */` directly above the call.
+The preset preserves the project setting for implicit throws. With an explicit `implicitThrows: false`, PHPStan can treat a call without a declared exception as safe. If you see `catch.neverThrown`, check the installed dependency and its contract before deleting the catch. If the failure can occur, keep the handler. Correct the declaration in code you own or add a PHPStan stub for the dependency. For a single verified call, you can put `/** @throws MailTransportFailure */` directly above the call.
 
 Test the public exception type and the original cause. Test deferred callbacks and generators when they execute.
 

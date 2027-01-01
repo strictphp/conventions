@@ -100,7 +100,7 @@ read-only commands for CI.
 
 ## Checked exceptions
 
-Use the [exception guide](resources/ai/strictphp/references/exceptions.md) to define recoverable failures and document them in PHP. The [optional PHPStan setup](doc/setup-guide.md#optional-checked-exceptions) checks missing and redundant declarations. Installing this package leaves your exception settings unchanged.
+Use the [exception guide](resources/ai/strictphp/references/exceptions.md) to define recoverable failures and document them in PHP. The [optional PHPStan setup](doc/setup-guide.md#optional-checked-exceptions) checks missing and redundant declarations. The preset preserves your implicitThrows setting. Enable stricter analysis explicitly after verifying dependency contracts.
 
 ## Review or upgrade existing code
 
