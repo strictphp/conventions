@@ -10,13 +10,12 @@ use Symfony\Component\Process\Process;
  */
 final class RuleSelectionTest extends TestCase
 {
-    public function testLegacyRulesStayInactiveWithoutDeprecationWarnings(): void
+    public function testLegacyRulesStayInactive(): void
     {
         $command = new Process([
             PHP_BINARY, 'vendor/bin/rector', 'list-rules', '--output-format=json',
         ], dirname(__DIR__, 2));
         $command->mustRun();
-        self::assertStringNotContainsString('deprecated', $command->getErrorOutput());
         $rules = json_decode($command->getOutput(), true, flags: JSON_THROW_ON_ERROR);
         self::assertIsArray($rules);
         self::assertIsArray($rules['rectors']);
@@ -29,5 +28,16 @@ final class RuleSelectionTest extends TestCase
                 $rule,
             );
         }
+    }
+
+    public function testProcessingDoesNotWarnAboutDeprecatedRules(): void
+    {
+        // Rector emits skip warnings during processing, after rule discovery.
+        $command = new Process([
+            PHP_BINARY, 'vendor/bin/rector', 'process', 'src/ExtensionFiles.php',
+            '--dry-run', '--clear-cache', '--no-progress-bar', '--no-ansi',
+        ], dirname(__DIR__, 2));
+        $command->mustRun();
+        self::assertStringNotContainsStringIgnoringCase('deprecated', $command->getOutput() . $command->getErrorOutput());
     }
 }

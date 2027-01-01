@@ -139,7 +139,11 @@ parameters:
 
 Include the file explicitly. Composer extension discovery does not enable it. Keep the base class in the project so it is available without development dependencies. The configured class and its subclasses are checked. Include any other hierarchies you already track. Check for conflicting exclusions before enabling this option.
 
-Run `composer analyse` after adding the scripts below. Verify that an undeclared checked failure produces a diagnostic and that catching or declaring it clears the diagnostic.
+PHPStan can accept a misspelled class in `checkedExceptionClasses` without a warning. Run `composer analyse` after adding the scripts below. Temporarily throw a concrete subclass in an analysed method without a catch or a declaration. Check for `missingType.checkedException`. Then catch the exception or declare it and check that the diagnostic disappears.
+
+If you analyse PHPUnit tests, `expectException()` tells PHPUnit what to expect at runtime. PHPStan can still report `missingType.checkedException`. Declare the concrete exception on the test method if it escapes to PHPUnit. Catch it explicitly when you need to inspect the failure.
+
+For callbacks, check when the receiving method invokes the callable. If the callback runs before the method returns and its exception propagates, declare the failure on the outer method. Use `@param-immediately-invoked-callable $callback` on the receiving method or its stub to describe that contract. For a deferred callback, handle the failure where the callback runs. Do not add a failure to the registration method solely because the callback can throw later.
 
 ## 5. Add the Composer scripts
 

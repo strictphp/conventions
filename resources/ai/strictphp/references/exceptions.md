@@ -15,6 +15,14 @@ Catch specific dependency exceptions where the application can explain their mea
 ```php
 abstract class RecoverableException extends \RuntimeException {}
 final class InvoiceDeliveryFailed extends RecoverableException {}
+final class MailTransportFailure extends \RuntimeException {}
+final class Invoice {}
+
+interface Mailer
+{
+    /** @throws MailTransportFailure */
+    public function send(Invoice $invoice): void;
+}
 
 /** @throws InvoiceDeliveryFailed */
 function deliverInvoice(Mailer $mailer, Invoice $invoice): void
@@ -31,6 +39,10 @@ Declare each checked failure that can escape a method in a separate `@throws` ta
 
 ## Verify the contract
 
-The optional StrictPHP configuration checks for missing checked exceptions and overly broad throw declarations. It sets `implicitThrows` to false. PHPStan can miss failures when dependency declarations are incomplete. Verify third-party contracts and add tests for the original cause and the public exception type. Test deferred callbacks and generators when they execute.
+The optional StrictPHP configuration checks for missing and redundant declarations. PHPStan can accept `@throws \Exception` when the method only throws `InvoiceDeliveryFailed`. Check the specificity of each type during review.
+
+With `implicitThrows: false`, PHPStan can treat a call without a declared exception as safe. If you see `catch.neverThrown`, check the installed dependency and its contract before deleting the catch. If the failure can occur, keep the handler. Correct the declaration in code you own or add a PHPStan stub for the dependency. For a single verified call, you can put `/** @throws MailTransportFailure */` directly above the call.
+
+Test the public exception type and the original cause. Test deferred callbacks and generators when they execute.
 
 See [PHPStan exception analysis](https://phpstan.org/blog/bring-your-exceptions-under-control) and [Jan Nedbal's presentation on checked exceptions](https://docs.google.com/presentation/d/17gfiWgCewU8F9bFXmKW2qXqvKbAF5cqIoFELfw8b0Cc/edit).
