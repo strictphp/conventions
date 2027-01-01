@@ -41,6 +41,10 @@ if (! in_array($queryException->getCode(), ['23000', '23503'], true)) {
 }
 ```
 
+## Exceptions
+
+Read the [checked exception guide](references/exceptions.md) when changing failure handling. Check the project's PHPStan settings and exception hierarchy first. Keep the optional analysis settings under project control.
+
 ## Validation
 
 Use the project's existing Composer scripts and test runner. Apply Rector transformations before ECS formatting, then run PHPStan and relevant tests. Review transformations for behavior changes. Preserve the observable behavior of existing code during convention adoption.

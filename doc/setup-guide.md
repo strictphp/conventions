@@ -123,6 +123,24 @@ Use the shared rule level for a new setup. Keep intentional settings in an
 existing setup and report differences. Do not lower the level, disable rules, or
 add a baseline just to make installation checks pass.
 
+### Optional checked exceptions
+
+Follow the [exception guide](../resources/ai/strictphp/references/exceptions.md) to select a project exception hierarchy. Merge these keys into your existing PHPStan configuration. Replace the example class with your own runtime base class.
+
+```neon
+includes:
+    - vendor/strictphp/conventions/extension-exceptions.neon
+
+parameters:
+    exceptions:
+        checkedExceptionClasses:
+            - App\Exception\RecoverableException
+```
+
+Include the file explicitly. Composer extension discovery does not enable it. Keep the base class in the project so it is available without development dependencies. The configured class and its subclasses are checked. Include any other hierarchies you already track. Check for conflicting exclusions before enabling this option.
+
+Run `composer analyse` after adding the scripts below. Verify that an undeclared checked failure produces a diagnostic and that catching or declaring it clears the diagnostic.
+
 ## 5. Add the Composer scripts
 
 Use these names and execution order. Merge them into the root `composer.json`:

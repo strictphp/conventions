@@ -1,0 +1,7 @@
+# Opt in from the project configuration and specify checkedExceptionClasses there.
+parameters:
+    exceptions:
+        implicitThrows: false
+        check:
+            missingCheckedExceptionInThrows: true
+            tooWideThrowType: true

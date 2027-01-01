@@ -11,6 +11,7 @@ use SplFileInfo;
 use Symfony\Component\Process\ExecutableFinder;
 use Symfony\Component\Process\Process;
 
+/** Verify that consumers receive the configuration and AI resources in both archive formats. */
 final class ReleaseArchiveTest extends TestCase
 {
     public function testComposerAndGitArchivesContainRunnableRuntimeFiles(): void
@@ -29,7 +30,7 @@ final class ReleaseArchiveTest extends TestCase
                 }
             }
 
-            foreach (['composer.json', 'LICENSE.md', 'README.md', 'extension.neon', 'extension-ecs.php', 'extension-rector.php'] as $file) {
+            foreach (['composer.json', 'LICENSE.md', 'README.md', 'extension-exceptions.neon', 'extension.neon', 'extension-ecs.php', 'extension-rector.php'] as $file) {
                 self::assertTrue(copy($root . '/' . $file, $snapshot . '/' . $file));
                 $required[] = $file;
             }

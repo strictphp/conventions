@@ -98,6 +98,10 @@ The standard `composer qa` workflow runs Rector, ECS, PHPStan, then tests.
 It applies code transformations and formatting. The setup guide also lists
 read-only commands for CI.
 
+## Checked exceptions
+
+Use the [exception guide](resources/ai/strictphp/references/exceptions.md) to define recoverable failures and document them in PHP. The [optional PHPStan setup](doc/setup-guide.md#optional-checked-exceptions) checks missing and redundant declarations. Installing this package leaves your exception settings unchanged.
+
 ## Review or upgrade existing code
 
 After AI sync, the agent can discover the installed skills from their descriptions
