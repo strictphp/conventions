@@ -1,0 +1,6 @@
+services:
+    strictphp.classPlacement:
+        class: StrictPhp\Conventions\PHPStan\ClassPlacementRule
+        arguments:
+            extensions: tagged(strictphp.classPlacementExtension)
+        tags: [phpstan.rules.rule]

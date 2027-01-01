@@ -1,3 +1,6 @@
+includes:
+  - extension-exceptions.neon
+
 parameters:
   bootstrapFiles:
       - vendor/symplify/easy-coding-standard/vendor/autoload.php
@@ -11,10 +14,7 @@ parameters:
       - extension-rector.php
       - tests
 
-  exceptions: #see https://www.youtube.com/watch?v=UQsP1U0sVZM
-      check:
-        missingCheckedExceptionInThrows: true
-        tooWideThrowType: true
+  exceptions:
       implicitThrows: false
       checkedExceptionClasses:
         - StrictPhp\Conventions\Exception\RuntimeException

@@ -98,6 +98,10 @@ The standard `composer qa` workflow runs Rector, ECS, PHPStan, then tests.
 It applies code transformations and formatting. The setup guide also lists
 read-only commands for CI.
 
+## Checked exceptions
+
+Use the [exception guide](resources/ai/strictphp/references/exceptions.md) to define recoverable failures and document them in PHP. The [optional PHPStan setup](doc/setup-guide.md#optional-checked-exceptions) checks missing and redundant declarations. The preset preserves your implicitThrows setting. Enable stricter analysis explicitly after verifying dependency contracts.
+
 ## Review or upgrade existing code
 
 After AI sync, the agent can discover the installed skills from their descriptions
@@ -184,3 +188,27 @@ Explore more of our open-source initiatives:
 
 Open-source software licensed under the [MIT License](LICENSE.md). Feel free to use and modify it according to your
 needs.
+
+## Optional class placement
+
+Include the placement configuration to check class file names, namespace paths and role suffixes.
+The default namespace is App. Set the namespace for your project in PHPStan.
+
+~~~neon
+includes:
+    - vendor/strictphp/conventions/extension-placement.neon
+
+services:
+    strictphp.classPlacement:
+        arguments:
+            applicationNamespaces: ['Example\Library']
+~~~
+
+The rule checks Actions, Services, Factories, Builders, Entities, Queries and Transformers.
+To customize the mapping, set the namespaceBySuffix argument. Each suffix maps to a list
+of allowed paths. Each path is a list of consecutive namespace segments.
+
+Packages can implement StrictPhp\Conventions\PHPStan\ClassPlacementExtension and tag
+the service with strictphp.classPlacementExtension. A wildcard (*) matches one required
+segment. Extra paths allow a suffix without requiring it on every class in the folder.
+Use the Laravel placement rule alone for namespaces already covered by LaraStrict.

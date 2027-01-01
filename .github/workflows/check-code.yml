@@ -13,6 +13,8 @@ on:
       - "tests/**"
       - "composer.json"
       - "ecs.php"
+      - "extension-exceptions.neon"
+      - "resources/ai/**"
       - "extension-ecs.php"
       - "rector.php"
       - "extension-rector.php"

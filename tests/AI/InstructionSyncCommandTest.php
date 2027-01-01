@@ -8,6 +8,7 @@ use RecursiveIteratorIterator;
 use SplFileInfo;
 use Symfony\Component\Process\Process;
 
+/** Verify that the command installs and checks the distributed skill files. */
 final class InstructionSyncCommandTest extends TestCase
 {
     public function testCommandChecksWithoutWritingAndSupportsProjectPathsWithSpaces(): void
@@ -27,6 +28,7 @@ final class InstructionSyncCommandTest extends TestCase
             $sync = new Process([PHP_BINARY, $command, '--project', $project]);
             $sync->mustRun();
             self::assertFileExists($project . '/.agents/skills/strictphp/SKILL.md');
+            self::assertFileExists($project . '/.agents/skills/strictphp/references/exceptions.md');
             self::assertSame(0, $check->run());
             self::assertSame('', $check->getOutput());
             unlink($project . '/.agents/skills/strictphp/SKILL.md');
